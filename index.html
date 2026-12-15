@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+<!--
+  =====================================================================
+  KARL · GUÍA PARA EDITAR ESTA PÁGINA
+  =====================================================================
+
+  CÓMO HACER UN CAMBIO
+    1. Abre este archivo con Visual Studio Code (es gratis) o con el Bloc de notas.
+    2. Presiona Ctrl + F y escribe la zona que buscas. Ejemplo:  EDITA 11
+    3. Cambia solo el texto que está "entre comillas" o entre >etiquetas<.
+    4. Guarda con Ctrl + S y actualiza el navegador con F5.
+
+  ZONAS QUE PUEDES CAMBIAR
+    EDITA 01   Nombre que sale en la pestaña del navegador
+    EDITA 02   Colores de la marca y tamaño de la rosa
+    EDITA 03   Franja negra de anuncios
+    EDITA 04   Menú
+    EDITA 05   Portada: rosa, KARL, lema y botón
+    EDITA 06   Títulos del catálogo
+    EDITA 07   Sobre KARL
+    EDITA 08   Pie de página
+    EDITA 09   Número de WhatsApp e Instagram
+    EDITA 10   Categorías (aquí está el apartado de Blusas)
+    EDITA 11   Prendas: nombre, precio, fotos, tallas y colores
+    EDITA 12   Mensaje que llega a tu WhatsApp
+
+  LO QUE ESTÁ PENDIENTE  (búscalo con Ctrl + F como:  PENDIENTE)
+    · Número de WhatsApp y enlace de Instagram .... EDITA 09
+    · Prendas del apartado Blusas ................. EDITA 11
+    · Formas de pago .............................. siguiente etapa
+
+  LAS FOTOS
+    Van dentro de la carpeta "imagenes", que debe estar junto a este archivo.
+    Usa nombres sin espacios, sin tildes y sin ñ. Ejemplo: blusa-blanca-1.jpg
+    Formato recomendado: vertical, 900 x 1200 píxeles.
+  =====================================================================
+-->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101216">
+
+  <!-- ========== EDITA 01 · NOMBRE EN LA PESTAÑA DEL NAVEGADOR ========== -->
+  <title>KARL — Clothing</title>
+
+  <!-- Letras de la marca: Bodoni Moda (títulos) y DM Sans (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================================
+       EDITA 02 · COLORES DE LA MARCA Y TAMAÑO DE LA ROSA
+       Cambia un color aquí y se actualiza en toda la página.
+       ===================================================================== */
+    :root {
+      --wine: #641d32;        /* Vino: títulos, precios y etiquetas */
+      --wine-dark: #4c1425;   /* Vino oscuro (de reserva, aún no se usa) */
+      --gold: #b99755;        /* Dorado: botones y categoría activa */
+      --gold-dark: #92733e;   /* Dorado al pasar el cursor sobre el botón */
+      --gold-text: #8a6b32;   /* Dorado para letras */
+      --cream: #f1ece8;       /* Crema: fondo de la portada */
+      --paper: #faf8f6;       /* Papel: fondo general */
+      --ink: #101216;         /* Tinta: franja superior, textos y pie de página */
+      --muted: #77716f;       /* Gris: textos secundarios */
+      --line: #e8e1dc;        /* Líneas y bordes finos */
+
+      --rose-size: 150px;         /* Tamaño de la rosa en computador */
+      --rose-size-mobile: 124px;  /* Tamaño de la rosa en celular */
+    }
+
+    /* ---------------------------------------------------------------------
+       DISEÑO DE LA PÁGINA
+       De aquí hasta donde empieza EDITA 03 es la apariencia. No hace falta tocarlo.
+       --------------------------------------------------------------------- */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }  /* deja libre el espacio del encabezado al saltar a una sección */
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: "DM Sans", Arial, sans-serif; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    /* Franja de anuncios y encabezado */
+    .announcement { background: var(--ink); color: #fff; text-align: center; padding: 9px 14px; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+    header { background: rgba(250,248,246,.96); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; backdrop-filter: blur(12px); }
+    .nav { max-width: 1240px; margin: auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .wordmark { display: inline-flex; align-items: center; text-decoration: none; line-height: 1; }
+    .wordmark img { width: 150px; height: auto; display: block; }
+    .navlinks { display: flex; gap: 26px; align-items: center; }
+    .navlinks a { color: var(--ink); text-decoration: none; font-size: 11px; letter-spacing: .13em; text-transform: uppercase; }
+    .navlinks a:hover { color: var(--wine); }
+    .menu-btn { display: none; border: 0; background: none; font-size: 22px; }
+
+    /* Portada */
+    .hero { background: var(--cream); color: var(--ink); min-height: 390px; display: grid; place-items: center; text-align: center; padding: 56px 22px 64px; position: relative; overflow: hidden; }
+    .hero-inner { position: relative; z-index: 1; }
+    .hero-rose { display: block; width: var(--rose-size); height: auto; margin: 0 auto 10px; }
+    /* El relleno izquierdo compensa el espacio que queda después de la "L": así KARL y la rosa comparten el mismo centro */
+    .hero h1 { font-family: "Bodoni Moda", Didot, serif; font-size: clamp(56px, 10vw, 100px); font-weight: 400; line-height: 1.1; letter-spacing: .12em; padding-left: .12em; margin: 0 0 12px; color: var(--wine); }
+    .hero-kicker { font-size: 10px; letter-spacing: .28em; padding-left: .28em; text-transform: uppercase; color: var(--wine); margin-bottom: 22px; }
+    .hero p { color: #292525; font-size: 13px; letter-spacing: .06em; margin: 0 auto 28px; max-width: 460px; line-height: 1.8; }
+    .outline-btn { display: inline-block; color: var(--gold-text); border: 1px solid var(--gold); padding: 13px 25px; text-decoration: none; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; transition: .2s; }
+    .outline-btn:hover { background: var(--gold); color: #fff; }
+
+    /* Catálogo */
+    main { max-width: 1240px; margin: auto; padding: 58px 24px 80px; }
+    .section-top { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 28px; }
+    .eyebrow { color: var(--wine); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+    h2 { font-family: "Bodoni Moda", Didot, serif; font-weight: 400; font-size: clamp(34px, 5vw, 48px); margin: 8px 0 0; color: var(--wine); }
+    .intro { color: var(--muted); font-size: 12px; line-height: 1.7; max-width: 420px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 28px 0; }
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; }
+    .filter { background: transparent; border: 1px solid var(--line); padding: 10px 15px; color: #4d4846; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    .filter.active, .filter:hover { background: var(--gold); color: white; border-color: var(--gold); }
+    .search { margin-left: auto; border: 1px solid var(--line); background: white; padding: 11px 13px; min-width: 210px; outline-color: var(--wine); font-size: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 18px; }
+    .product { min-width: 0; cursor: pointer; }
+    .photo { aspect-ratio: 3 / 4; background: #e9e4e0; overflow: hidden; position: relative; display: grid; place-items: center; }
+    .photo > img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+    .product:hover .photo > img { transform: scale(1.035); }
+    .placeholder { color: #8d8580; text-align: center; padding: 20px; font-family: "Bodoni Moda", serif; letter-spacing: .12em; font-size: 18px; }
+    .placeholder small { display: block; font: 9px "DM Sans", sans-serif; letter-spacing: .15em; margin-top: 8px; }
+    .tag { position: absolute; left: 10px; top: 10px; background: var(--cream); color: var(--wine); padding: 6px 8px; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+    .product-info { padding: 13px 1px 0; }
+    .product-name { font-family: "Bodoni Moda", Didot, serif; font-size: 19px; margin: 0 0 5px; color: var(--wine); }
+    .product-meta { color: var(--muted); font-size: 11px; }
+    .price { color: var(--wine); font-size: 13px; font-weight: 600; margin-top: 9px; }
+    .price small { font-size: 11px; font-weight: 400; color: var(--muted); }
+    .empty { padding: 40px; text-align: center; color: var(--muted); grid-column: 1 / -1; }
+
+    /* Aviso "Muy pronto" de las categorías que todavía no tienen prendas */
+    .soon { cursor: default; }
+    .soon .photo { background: var(--cream); }
+    .soon .photo > div { text-align: center; color: var(--gold-text); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+    .soon-rose { width: 74px; height: auto; display: block; margin: 0 auto 16px; }
+    .soon-section { grid-column: 1 / -1; background: var(--cream); text-align: center; padding: 64px 22px; }
+    .soon-section h3 { font-family: "Bodoni Moda", Didot, serif; font-weight: 400; font-size: 32px; color: var(--wine); margin: 0 0 8px; }
+    .soon-section p { color: #655e5a; font-size: 13px; line-height: 1.8; margin: 0; }
+
+    /* Sobre KARL y pie de página */
+    .about { background: #eee8e3; padding: 54px 24px; text-align: center; }
+    .about p { max-width: 570px; margin: 15px auto 0; color: #655e5a; font-size: 12px; line-height: 1.9; }
+    footer { background: var(--ink); color: var(--cream); padding: 42px 24px 26px; text-align: center; }
+    footer .wordmark { display: inline-block; color: var(--cream); font-size: 32px; }
+    footer .wordmark img { filter: brightness(0) invert(1); }
+    footer p { color: #bdb5b0; font-size: 11px; line-height: 1.8; }
+    .footer-links { display: flex; justify-content: center; gap: 22px; margin: 20px 0; flex-wrap: wrap; }
+    .footer-links a { color: var(--cream); font-size: 10px; text-decoration: none; letter-spacing: .12em; text-transform: uppercase; }
+    .copy { border-top: 1px solid #303238; margin: 28px auto 0; padding-top: 18px; color: #89868a; font-size: 9px; letter-spacing: .12em; }
+
+    /* Ficha de la prenda (ventana que se abre al tocar una foto) */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 20; background: rgba(10,10,12,.72); display: none; align-items: center; justify-content: center; padding: 18px; }
+    .modal-backdrop.show { display: flex; }
+    .modal-frame { position: relative; width: min(850px, 100%); max-height: 94vh; display: flex; }
+    .modal { background: var(--paper); width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow-y: auto; }
+    .modal-photo { background: #e9e4e0; }
+    .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .gallery::-webkit-scrollbar { display: none; }
+    .slide { flex: 0 0 100%; aspect-ratio: 3 / 4; scroll-snap-align: start; display: grid; place-items: center; overflow: hidden; }
+    .slide > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumbs { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; }
+    .thumb { width: 56px; aspect-ratio: 3 / 4; padding: 0; border: 1px solid transparent; background: var(--cream); overflow: hidden; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb.active { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+    .modal-content { padding: 42px 34px; }
+    .close { position: absolute; z-index: 2; right: 12px; top: 12px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--paper); box-shadow: 0 1px 6px rgba(16,18,22,.18); font-size: 24px; line-height: 1; color: var(--ink); }
+    .modal h3 { font: 32px "Bodoni Moda", Didot, serif; margin: 8px 0; }
+    .modal-price { color: var(--wine); font-weight: 700; margin: 10px 0 18px; }
+    .modal-price small { font-weight: 400; font-size: 12px; color: var(--muted); }
+    .description { color: var(--muted); font-size: 12px; line-height: 1.8; white-space: pre-line; }
+    .fields-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 0 12px; }
+    .field { display: block; margin-top: 18px; }
+    .field[hidden] { display: none; }
+    .field span { display: block; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px; }
+    .field select, .field input { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 0; background: white; color: var(--ink); outline-color: var(--wine); font-size: 12px; }
+    .reserve-btn { width: 100%; margin-top: 24px; padding: 15px; background: var(--gold); color: white; border: 0; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    .reserve-btn:hover { background: var(--gold-dark); }
+    .note { color: var(--muted); font-size: 10px; line-height: 1.6; margin-top: 12px; }
+
+    /* Ajustes para tablet y celular */
+    @media (max-width: 850px) {
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 25px 13px; }
+      .navlinks { gap: 14px; }
+      .search { margin-left: 0; }
+    }
+    @media (max-width: 600px) {
+      .wordmark img { width: 120px; }
+      .nav { padding: 14px 17px; }
+      .menu-btn { display: block; color: var(--ink); }
+      .navlinks { display: none; position: absolute; left: 0; right: 0; top: 100%; padding: 18px; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .navlinks.open { display: flex; }
+      .hero { min-height: 350px; padding: 44px 22px 52px; }
+      .hero-rose { width: var(--rose-size-mobile); }
+      main { padding: 44px 16px 60px; }
+      .section-top { display: block; }
+      .intro { margin-top: 12px; }
+      .search { width: 100%; }
+      .modal { grid-template-columns: minmax(0, 1fr); }
+      .modal-content { padding: 25px 22px 30px; }
+      /* Con 16px el iPhone no agranda la pantalla al escribir */
+      .search, .field select, .field input { font-size: 16px; }
+      .field select, .field input { height: 50px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== EDITA 03 · FRANJA NEGRA DE ANUNCIOS ========== -->
+  <div class="announcement">KARL · NUEVA COLECCIÓN — DESCUBRE TU ESTILO</div>
+
+  <!-- ========== EDITA 04 · MENÚ ==========
+       Cambia solo el texto que se lee (Catálogo, Nuestra marca, Contacto).
+       Lo que va en href="#..." es el lugar de la página al que lleva. -->
+  <header>
+    <nav class="nav">
+      <a class="wordmark" href="#"><img src="karl_logo_original.png" alt="KARL"></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <div class="navlinks" id="navlinks">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#nosotros">Nuestra marca</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ========== EDITA 05 · PORTADA ========== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <!-- Rosa dorada, centrada justo encima de KARL. Su tamaño se cambia en EDITA 02 -->
+      <img class="hero-rose" src="foto1.png" alt="">
+      <h1>KARL</h1>
+      <!-- PENDIENTE: confirmar si dirá "Boutique femenina" -->
+      <div class="hero-kicker">Estilo · Esencia · Boutique femina</div>
+      <p>Viste tu esencia, con la delicadeza de una rosa.</p>
+      <a class="outline-btn" href="#catalogo">Explorar colección</a>
+    </div>
+  </section>
+
+  <!-- ========== EDITA 06 · TÍTULOS DEL CATÁLOGO ==========
+       Las prendas NO se escriben aquí: están más abajo, en EDITA 11. -->
+  <main id="catalogo">
+    <div class="section-top">
+      <div><div class="eyebrow">Descubre KARL</div><h2>La colección</h2></div>
+      <p class="intro">Encuentra tu próxima prenda favorita. Explora los modelos, revisa sus detalles y reserva directamente por WhatsApp.</p>
+    </div>
+    <div class="toolbar">
+      <div class="filters" id="filters"></div>
+      <input class="search" id="search" type="search" placeholder="Buscar una prenda..." aria-label="Buscar una prenda">
+    </div>
+    <div class="grid" id="products"></div>
+  </main>
+
+  <!-- ========== EDITA 07 · SOBRE KARL ========== -->
+  <section class="about" id="nosotros">
+    <div class="eyebrow">Una forma de vestir</div>
+    <h2>Sobre KARL</h2>
+    <p>KARL es una boutique femenina donde cada prenda es un pétalo escogido con cariño, para acompañar tu camino. Descubre nuestra selección y encuentra tu propio estilo.</p>
+  </section>
+
+  <!-- ========== EDITA 08 · PIE DE PÁGINA ==========
+       Los enlaces de WhatsApp e Instagram se ponen una sola vez, en EDITA 09. -->
+  <footer id="contacto">
+    <a class="wordmark" href="#"><img src="karl_logo_original.png" alt="KARL"></a>
+    <p>¿Tienes alguna consulta? Escríbenos y con gusto te ayudaremos.</p>
+    <div class="footer-links">
+      <a href="#" id="linkWhatsapp" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="#" id="linkInstagram" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <div class="copy">© <span id="year"></span> KARL. TODOS LOS DERECHOS RESERVADOS.</div>
+  </footer>
+
+  <!-- FICHA DE LA PRENDA: se llena sola con los datos de EDITA 11.
+       Aquí solo puedes cambiar los textos fijos (Talla, Cantidad, Tu nombre, la nota final...). -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal-frame" role="dialog" aria-modal="true" aria-labelledby="modalName">
+      <button class="close" id="closeBtn" type="button" aria-label="Cerrar">×</button>
+      <div class="modal" id="modalScroll">
+        <div class="modal-photo">
+          <div class="gallery" id="gallery"></div>
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+        <div class="modal-content">
+          <div class="eyebrow">KARL · DETALLES DEL PRODUCTO</div>
+          <h3 id="modalName"></h3>
+          <div class="modal-price" id="modalPrice"></div>
+          <p class="description" id="modalDescription"></p>
+          <div class="fields-row">
+            <label class="field" id="sizeField"><span>Talla</span><select id="size"></select></label>
+            <label class="field" id="colorField"><span id="colorLabel">Color</span><select id="color"></select></label>
+            <label class="field"><span>Cantidad</span><input id="quantity" type="number" min="1" value="1" inputmode="numeric"></label>
+          </div>
+          <label class="field"><span>Tu nombre</span><input id="customerName" type="text" placeholder="Nombre completo" autocomplete="name"></label>
+          <label class="field"><span>Ciudad / sector</span><input id="customerCity" type="text" placeholder="¿Dónde te encuentras?"></label>
+          <label class="field"><span>Observaciones (opcional)</span><input id="customerNote" type="text" placeholder="Algún detalle de tu pedido"></label>
+
+          <!-- PENDIENTE: las formas de pago irán aquí, encima del botón -->
+
+          <button class="reserve-btn" id="reserveBtn" type="button">Reservar por WhatsApp</button>
+          <p class="note">La reserva no requiere pago en esta página. Al continuar, se abrirá WhatsApp con los datos de tu pedido para confirmar disponibilidad y entrega.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       EDITA 09 · NÚMERO DE WHATSAPP E INSTAGRAM            (PENDIENTE)
+       Escribe entre las comillas. Con ponerlos aquí se actualizan
+       el botón de reservar y los enlaces del pie de página.
+
+       WhatsApp:  "0991234567"   o   "593991234567"
+       Instagram: "https://www.instagram.com/tu_usuario"
+       ===================================================================== */
+    const WHATSAPP_NUMBER = "593XXXXXXXXX";
+    const INSTAGRAM_URL = "";
+
+
+    /* =====================================================================
+       EDITA 10 · CATEGORÍAS
+       Son los botones del catálogo y salen en este mismo orden.
+       Si una categoría todavía no tiene prendas, muestra "Muy pronto".
+       Eso pasa ahora con Blusas: al cargar la primera, el aviso se quita solo.
+       ===================================================================== */
+    const CATEGORIES = ["Pijamas", "Carteras", "Jeans", "Charms", "Blusas"];
+
+
+    /* =====================================================================
+       EDITA 11 · PRENDAS
+       Cada prenda es un bloque que empieza con {  y termina con  },
+       El orden de la lista es el orden en que salen en la página.
+
+       PARA CAMBIAR UN PRECIO:    modifica  price: "26"
+       PARA QUITAR UNA PRENDA:    borra su bloque completo, desde {  hasta  },
+       PARA AGREGAR UNA PRENDA:   copia un bloque, pégalo debajo y cambia los datos.
+       OJO: no borres comillas, comas ni corchetes [ ]. Si después de un cambio
+       desaparecen todas las prendas, casi siempre falta una coma o una comilla:
+       deshaz con Ctrl + Z y revisa.
+
+       QUÉ ES CADA DATO
+         name         Nombre de la prenda
+         category     Categoría, escrita igual que en EDITA 10
+         price        Precio entre comillas:  "26"  o  "29,50"
+         priceNote    (opcional) Texto junto al precio:  "c/u"
+         badge        Etiqueta sobre la foto:  "Nuevo", "Agotado"...   "" = sin etiqueta
+         images       Fotos de la carpeta "imagenes". La primera es la portada.
+         description  Descripción
+         sizes        Tallas:   ["S", "M", "L"]        [] = no pregunta talla
+         colors       Colores:  ["Negro", "Beige"]     [] = no pregunta color
+         colorPhoto   (opcional) Número de foto que aparece al elegir cada color
+         colorLabel   (opcional) Cambia la palabra "Color" por otra:  "Diseño"
+       ===================================================================== */
+    const PRODUCTS = [
+
+      /* ---------- PIJAMAS ---------- */
+      {
+        name: "Pijama Pois",
+        category: "Pijamas",
+        price: "22",
+        badge: "",
+        images: ["imagenes/pijama-pois-1.jpg", "imagenes/pijama-pois-2.jpg"],
+        description: "Tela satinada. Conjunto de dos piezas: camisa de manga corta con botones y short con lazo. Fondo rosa con lunares negros.",
+        sizes: ["M"],
+        colors: []
+      },
+      {
+        name: "Pijama Cherry",
+        category: "Pijamas",
+        price: "26",
+        badge: "",
+        images: ["imagenes/pijama-cherry-1.jpg", "imagenes/pijama-cherry-2.jpg"],
+        description: "Tela satinada. Conjunto de dos piezas: camisa de manga larga con botones y pantalón largo. Rojo con ribete blanco.",
+        sizes: ["M"],
+        colors: []
+      },
+      {
+        name: "Pijama Leopart Noir",
+        category: "Pijamas",
+        price: "26",
+        badge: "",
+        images: ["imagenes/pijama-leopart-noir-1.jpg", "imagenes/pijama-leopart-noir-2.jpg"],
+        description: "Tela satinada. Conjunto de dos piezas: camisa de manga larga con botones y pantalón largo. Negro con estampado animal print.",
+        sizes: ["M"],
+        colors: []
+      },
+      {
+        name: "Pijama Lazz",
+        category: "Pijamas",
+        price: "26",
+        badge: "",
+        images: ["imagenes/pijama-lazz-1.jpg", "imagenes/pijama-lazz-2.jpg"],
+        description: "Tela satinada. Conjunto de dos piezas: camisa de manga larga con botones y pantalón largo. Cuadros celestes con lazos azules.",
+        sizes: ["M"],
+        colors: []
+      },
+      {
+        name: "Pijama Love",
+        category: "Pijamas",
+        price: "26",
+        badge: "",
+        images: ["imagenes/pijama-love-1.jpg", "imagenes/pijama-love-2.jpg"],
+        description: "Tela hilo. Conjunto de dos piezas: camisa de manga larga con botones y pantalón largo. Fondo crema con corazones rojos.",
+        sizes: ["M"],
+        colors: []
+      },
+      {
+        name: "Pijama Sol",
+        category: "Pijamas",
+        price: "26",
+        badge: "",
+        images: ["imagenes/pijama-sol-1.jpg", "imagenes/pijama-sol-2.jpg"],
+        description: "Tela hilo. Conjunto de dos piezas: camisa de manga larga con botones y pantalón largo. Amarillo pastel con ribete negro.",
+        sizes: ["M"],
+        colors: []
+      },
+
+      /* ---------- CHARMS ---------- */
+      {
+        name: "Charms",
+        category: "Charms",
+        price: "5",
+        priceNote: "c/u",
+        badge: "",
+        images: ["imagenes/charms-1.jpg", "imagenes/charms-lazo.jpg", "imagenes/charms-sueter-rojo.jpg"],
+        description: "Llavero de conejito de peluche. Ideal para personalizar tus carteras. El precio es por unidad.",
+        sizes: [],
+        colors: ["Con lazo", "Con suéter rojo"],
+        colorPhoto: { "Con lazo": 2, "Con suéter rojo": 3 },
+        colorLabel: "Diseño"
+      },
+
+      /* ---------- CARTERAS ---------- */
+      {
+        name: "Cartera Selene",
+        category: "Carteras",
+        price: "19",
+        badge: "",
+        images: ["imagenes/cartera-selene-1.jpg", "imagenes/cartera-selene-cafe-claro.jpg", "imagenes/cartera-selene-beige.jpg", "imagenes/cartera-selene-puesta.jpg"],
+        description: "Cartera de media luna con correa corta y correa larga ajustable.",
+        sizes: [],
+        colors: ["Café claro", "Beige"],
+        colorPhoto: { "Café claro": 2, "Beige": 3 }
+      },
+      {
+        name: "Cartera Arena",
+        category: "Carteras",
+        price: "18",
+        badge: "",
+        images: ["imagenes/cartera-arena-1.jpg", "imagenes/cartera-arena-cafe.jpg", "imagenes/cartera-arena-negro.jpg", "imagenes/cartera-arena-cafe-puesta.jpg", "imagenes/cartera-arena-negro-puesta.jpg"],
+        description: "Cartera de hombro con textura moteada, broche metálico y correa larga ajustable.",
+        sizes: [],
+        colors: ["Café", "Negro"],
+        colorPhoto: { "Café": 2, "Negro": 3 }
+      },
+      {
+        name: "Cartera Vick",
+        category: "Carteras",
+        price: "29,50",
+        badge: "",
+        images: ["imagenes/cartera-vick-1.jpg", "imagenes/cartera-vick-2.jpg"],
+        description: "Juego de 4 piezas: bolso grande, cartera mediana, cartera pequeña y tarjetero. Incluye strap largo.",
+        sizes: [],
+        colors: []
+      },
+
+      /* ---------- JEANS ---------- */
+      {
+        name: "Baggy Jean Cadera",
+        category: "Jeans",
+        price: "30",
+        badge: "",
+        images: ["imagenes/baggy-jean-cadera-1.jpg", "imagenes/baggy-jean-cadera-2.jpg", "imagenes/baggy-jean-cadera-colores.jpg"],
+        description: "Jean de corte baggy a la cadera, con pierna amplia.",
+        sizes: ["6", "8", "10", "12"],
+        colors: ["Azul medio", "Azul fuerte"],
+        colorPhoto: { "Azul medio": 1, "Azul fuerte": 3 }
+      },
+
+      /* ---------- BLUSAS  (PENDIENTE) ----------
+         Cuando tengas las blusas:
+           1. Copia el bloque de ejemplo de abajo, desde {  hasta  },
+           2. Pégalo debajo de la línea que dice PEGA AQUÍ TUS BLUSAS.
+           3. Cambia los datos y guarda. El aviso "Muy pronto" se quita solo.
+
+      {
+        name: "Nombre de la blusa",
+        category: "Blusas",
+        price: "0,00",
+        badge: "Nuevo",
+        images: ["imagenes/blusa-1.jpg", "imagenes/blusa-2.jpg"],
+        description: "Tela, corte y demás detalles.",
+        sizes: ["S", "M", "L"],
+        colors: ["Blanco", "Negro"]
+      },
+
+      ------------------------------------------ */
+      /* PEGA AQUÍ TUS BLUSAS */
+
+    ];
+
+
+    /* =====================================================================
+       EDITA 12 · MENSAJE QUE LLEGA A TU WHATSAPP
+       Cambia solo las frases. Lo que está dentro de ${ } se llena solo.
+       Una línea "" deja un renglón en blanco.
+       Talla, color y observaciones solo salen si la prenda los tiene.
+       ===================================================================== */
+    function reservationMessage(r) {
+      return [
+        "¡Hola! Quiero reservar este producto de KARL.",
+        "",
+        `Producto: ${r.product}`,
+        `Precio unitario: ${r.price}`,
+        r.size ? `Talla: ${r.size}` : null,
+        r.color ? `${r.colorLabel}: ${r.color}` : null,
+        `Cantidad: ${r.quantity}`,
+        `Total referencial: ${r.total}`,
+        "",
+        `Nombre: ${r.name}`,
+        `Ciudad / sector: ${r.city}`,
+        r.note ? `Observaciones: ${r.note}` : null,
+        "",
+        "Por favor, confirmen disponibilidad y detalles de entrega. ¡Gracias!"
+      ];
+    }
+
+
+    /* #####################################################################
+       FUNCIONAMIENTO DE LA PÁGINA
+       De aquí hacia abajo no hace falta cambiar nada.
+       ##################################################################### */
+    const $ = id => document.getElementById(id);
+    const ALL = "Todos";
+    let activeProduct = null;
+    let activeCategory = ALL;
+    let lastFocus = null;
+
+    /* --- Ayudas --- */
+    // Protege el código si un nombre lleva comillas o símbolos
+    const esc = text => String(text).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    // Permite buscar sin tildes ni mayúsculas
+    const plain = text => String(text).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    // Acepta "29,50" y "29.50"
+    const toNumber = value => Number(String(value || 0).replace("$", "").replace(",", ".")) || 0;
+    const money = value => {
+      const n = Math.round(toNumber(value) * 100) / 100;
+      return n ? "$" + (Number.isInteger(n) ? n : n.toFixed(2).replace(".", ",")) : "Por confirmar";
+    };
+    const priceMarkup = p => money(p.price) + (p.priceNote ? ` <small>${esc(p.priceNote)}</small>` : "");
+    const noPhoto = `<div class="placeholder">KARL<small>AGREGA TU FOTOGRAFÍA</small></div>`;
+    const photoMarkup = (src, alt, lazy) => src ? `<img src="${esc(src)}" alt="${esc(alt)}"${lazy ? ` loading="lazy"` : ""} data-photo>` : noPhoto;
+
+    /* --- Categorías y buscador --- */
+    const allCategories = () => [...new Set([...CATEGORIES, ...PRODUCTS.map(p => p.category)])];
+    const isEmptyCategory = c => !PRODUCTS.some(p => p.category === c);
+
+    function renderFilters() {
+      $("filters").innerHTML = [ALL, ...allCategories()].map(c =>
+        `<button type="button" class="filter${c === activeCategory ? " active" : ""}" data-category="${esc(c)}" aria-pressed="${c === activeCategory}">${esc(c)}</button>`
+      ).join("");
+    }
+
+    /* --- Catálogo --- */
+    function cardMarkup(p) {
+      return `
+        <article class="product" data-index="${PRODUCTS.indexOf(p)}" tabindex="0" role="button" aria-label="Ver ${esc(p.name)}">
+          <div class="photo">${photoMarkup(p.images?.[0], p.name, true)}${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ""}</div>
+          <div class="product-info"><h3 class="product-name">${esc(p.name)}</h3><div class="product-meta">${esc(p.category)}</div><div class="price">${priceMarkup(p)}</div></div>
+        </article>`;
+    }
+    const soonCard = c => `
+        <article class="product soon">
+          <div class="photo"><div><img class="soon-rose" src="foto1.png" alt="">Muy pronto</div></div>
+          <div class="product-info"><h3 class="product-name">${esc(c)}</h3><div class="product-meta">Estamos preparando esta sección</div></div>
+        </article>`;
+    const soonSection = c => `
+        <div class="soon-section"><img class="soon-rose" src="foto1.png" alt=""><h3>${esc(c)}</h3><p>Estamos preparando esta sección. Muy pronto la verás aquí.</p></div>`;
+
+    function renderProducts() {
+      const term = plain($("search").value.trim());
+      const list = PRODUCTS.filter(p =>
+        (activeCategory === ALL || p.category === activeCategory) &&
+        plain([p.name, p.category, p.description, ...(p.colors || [])].join(" ")).includes(term));
+      let html = list.map(cardMarkup).join("");
+      if (!term && activeCategory === ALL) html += allCategories().filter(isEmptyCategory).map(soonCard).join("");
+      if (!html) html = isEmptyCategory(activeCategory) && activeCategory !== ALL
+        ? soonSection(activeCategory)
+        : `<div class="empty">No encontramos prendas con esa búsqueda.</div>`;
+      $("products").innerHTML = html;
+    }
+
+    /* --- Ficha de la prenda --- */
+    function fillSelect(fieldId, selectId, options) {
+      $(fieldId).hidden = !options?.length;
+      $(selectId).innerHTML = (options || []).map(o => `<option>${esc(o)}</option>`).join("");
+    }
+    function showPhoto(i, smooth = true) {
+      const g = $("gallery");
+      g.scrollTo({ left: i * g.clientWidth, behavior: smooth ? "smooth" : "instant" });
+      markThumb(i);
+    }
+    function markThumb(i) {
+      [...$("thumbs").children].forEach((t, n) => t.classList.toggle("active", n === i));
+    }
+    function openProduct(index) {
+      const p = activeProduct = PRODUCTS[index];
+      const photos = p.images?.length ? p.images : [""];
+      $("gallery").innerHTML = photos.map((src, i) => `<div class="slide">${photoMarkup(src, `${p.name}, foto ${i + 1}`)}</div>`).join("");
+      $("thumbs").innerHTML = photos.length > 1
+        ? photos.map((src, i) => `<button type="button" class="thumb" data-photo-index="${i}" aria-label="Ver foto ${i + 1}"><img src="${esc(src)}" alt=""></button>`).join("") : "";
+      $("modalName").textContent = p.name;
+      $("modalPrice").innerHTML = priceMarkup(p);
+      $("modalDescription").textContent = p.description || "";
+      fillSelect("sizeField", "size", p.sizes);
+      fillSelect("colorField", "color", p.colors);
+      $("colorLabel").textContent = p.colorLabel || "Color";
+      $("quantity").value = 1;
+      $("customerNote").value = "";
+      lastFocus = document.activeElement;
+      $("modal").classList.add("show");
+      $("modalScroll").scrollTop = 0;
+      document.body.style.overflow = "hidden";
+      showPhoto(0, false);
+      $("closeBtn").focus();
+    }
+    function closeModal() {
+      $("modal").classList.remove("show");
+      document.body.style.overflow = "";
+      lastFocus?.focus?.();
+    }
+
+    /* --- WhatsApp e Instagram --- */
+    // Quita espacios y signos. Acepta 0991234567, 593991234567 y +593 0991234567
+    const whatsapp = WHATSAPP_NUMBER.replace(/\D/g, "").replace(/^0(?=\d{9}$)/, "593").replace(/^5930/, "593");
+    const whatsappReady = whatsapp.length >= 11;
+
+    function setupLink(id, url, missing) {
+      const a = $(id);
+      if (url) { a.href = url; return; }
+      a.removeAttribute("target");
+      a.addEventListener("click", e => { e.preventDefault(); alert(missing); });
+    }
+    function sendReservation() {
+      if (!activeProduct) return;
+      const name = $("customerName").value.trim();
+      const city = $("customerCity").value.trim();
+      if (!name || !city) {
+        alert("Por favor, completa tu nombre y ciudad/sector.");
+        $(name ? "customerCity" : "customerName").focus();
+        return;
+      }
+      if (!whatsappReady) { alert("El dueño de la tienda debe configurar su número de WhatsApp en el código antes de publicar la página."); return; }
+      const p = activeProduct;
+      const quantity = Math.max(1, parseInt($("quantity").value || "1", 10) || 1);
+      const message = reservationMessage({
+        product: p.name,
+        price: money(p.price) + (p.priceNote ? ` ${p.priceNote}` : ""),
+        size: $("size").value,
+        color: $("color").value,
+        colorLabel: p.colorLabel || "Color",
+        quantity,
+        total: money(toNumber(p.price) * quantity),
+        name, city,
+        note: $("customerNote").value.trim()
+      }).filter(line => line !== null).join("\n");   // omite lo que no aplica y conserva los renglones en blanco
+      window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`, "_blank");
+      closeModal();
+    }
+
+    /* --- Conexiones: qué pasa al tocar cada cosa --- */
+    $("filters").addEventListener("click", e => {
+      const b = e.target.closest("[data-category]"); if (!b) return;
+      activeCategory = b.dataset.category; renderFilters(); renderProducts();
+    });
+    $("search").addEventListener("input", renderProducts);
+
+    $("products").addEventListener("click", e => { const c = e.target.closest("[data-index]"); if (c) openProduct(+c.dataset.index); });
+    $("products").addEventListener("keydown", e => {
+      const c = e.target.closest("[data-index]");
+      if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openProduct(+c.dataset.index); }
+    });
+
+    $("thumbs").addEventListener("click", e => { const t = e.target.closest("[data-photo-index]"); if (t) showPhoto(+t.dataset.photoIndex); });
+    $("gallery").addEventListener("scroll", () => { const g = $("gallery"); markThumb(Math.round(g.scrollLeft / g.clientWidth)); }, { passive: true });
+    $("color").addEventListener("change", () => { const n = activeProduct?.colorPhoto?.[$("color").value]; if (n) showPhoto(n - 1); });
+    $("reserveBtn").addEventListener("click", sendReservation);
+    $("closeBtn").addEventListener("click", closeModal);
+    $("modal").addEventListener("click", e => { if (e.target === $("modal")) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && $("modal").classList.contains("show")) closeModal(); });
+
+    function toggleMenu(open) { $("navlinks").classList.toggle("open", open); $("menuBtn").setAttribute("aria-expanded", $("navlinks").classList.contains("open")); }
+    $("menuBtn").addEventListener("click", () => toggleMenu());
+    $("navlinks").addEventListener("click", e => { if (e.target.closest("a")) toggleMenu(false); });
+
+    // Si una foto no existe o está mal escrita, muestra el espacio "AGREGA TU FOTOGRAFÍA"
+    document.addEventListener("error", e => { if (e.target.matches?.("img[data-photo]")) e.target.outerHTML = noPhoto; }, true);
+
+    setupLink("linkWhatsapp", whatsappReady && `https://wa.me/${whatsapp}`, "Falta poner el número de WhatsApp en el código (EDITA 09).");
+    setupLink("linkInstagram", INSTAGRAM_URL, "Falta poner el enlace de Instagram en el código (EDITA 09).");
+    $("year").textContent = new Date().getFullYear();
+    renderFilters();
+    renderProducts();
+  </script>
+</body>
+</html>
